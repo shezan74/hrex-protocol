@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HamRadioExchange>
+	<CreationDate>2022-05-24T09:30:10Z</CreationDate>
+	<LoggingApplication>Log4OM</LoggingApplication>
+	<LoggingApplicationVersion>2.22</LoggingApplicationVersion>
+	<ProtocolVersion>1</ProtocolVersion>
+	<Notes>This is a test file for developers</Notes>
+	<QSOList>
+		<QSO>
+			<Callsign>IW1QLH</Callsign>
+			<StationCallsign>IW3HMH</StationCallsign>
+			<Band>20m</Band>
+			<RxBand>20m</RxBand>
+			<Mode>
+				<ModeID>USB</ModeID>
+				<ADIFMode>SSB</ADIFMode>
+				<ADIFSubMode>USB</ADIFSubMode>
+			</Mode>
+			<DateTime>2022-05-20T09:30:10Z</DateTime>
+			<EndDateTime>2022-05-20T09:30:11Z</EndDateTime>
+			<RstSent>59</RstSent>
+			<RstReceived>59</RstReceived>
+			<Frequency>14143.210</Frequency>
+			<RxFrequency>14143.210</RxFrequency>
+			<Notes>Nice QSO</Notes>
+			<Comments>Mountain SOTA</Comments>
+			<QslMessage>Thanks for the QSO!</QslMessage>
+			<Contest>
+				<ContestId>ARRL-DX-SSB</ContestId>
+				<Sent>133A</Sent>
+				<Received>333B</Received>
+			</Contest>
+			<MyStationInfo>
+				<OperatorCallsign>IW3HMH</OperatorCallsign>
+				<OwnerOperatorCallsign>IW3HMH</OwnerOperatorCallsign>
+				<Name>Daniele Pistollato</Name>
+				<Email>email@domain.com</Email>
+				<WebSite>https://www.log4om.com</WebSite>
+				<Country>
+					<CountryName>Italy</CountryName>
+					<DXCC>248</DXCC>
+					<Continent>EU</Continent>
+					<ItuZone>10</ItuZone>
+					<CqZone>28</CqZone>
+					<Prefix>IW3</Prefix>
+				</Country>
+				<LocationData>
+					<County>Venezia</County>
+					<State>Veneto</State>
+					<Address>My road 100</Address>
+					<City>My City name</City>
+					<PostCode>30000</PostCode>
+					<Latitude>14</Latitude>
+					<Longitude>12</Longitude>
+					<Altitude>5</Altitude>
+					<GridSquare>JN65AA</GridSquare>
+					<QTH>MY QTH IN VENICE</QTH>
+				</LocationData>
+				<ExchangeConfirmations>LOTW EQSL QSL</ExchangeConfirmations>
+				<Groups>
+					<Group>
+						<GroupName>SKCC</GroupName>
+						<Code>100000</Code>
+						<SubCode>A</SubCode>
+					</Group>
+					<Group>
+						<GroupName>FISTS</GroupName>
+						<Code>BBB123</Code>
+						<SubCode>09A</SubCode>
+					</Group>
+				</Groups>
+			</MyStationInfo>
+			<CounterpartInfo>
+				<OperatorCallsign>IW1QLH</OperatorCallsign>
+				<OwnerOperatorCallsign>IW1QLH</OwnerOperatorCallsign>
+				<Name>Claudio</Name>
+				<Email>claudio@hisdomain.com</Email>
+				<WebSite>https://www.hrdlog.net</WebSite>
+				<Country>
+					<CountryName>Italy</CountryName>
+					<DXCC>248</DXCC>
+					<Continent>EU</Continent>
+					<ItuZone>10</ItuZone>
+					<CqZone>27</CqZone>
+					<Prefix>IW1</Prefix>
+				</Country>
+				<LocationData>
+					<County>Imperia</County>
+					<State>Liguria</State>
+					<Address>His address</Address>
+					<City>Imperia</City>
+					<PostCode>20000</PostCode>
+					<Latitude>45</Latitude>
+					<Longitude>11</Longitude>
+					<Altitude>10</Altitude>
+					<GridSquare>JN44AA</GridSquare>
+					<QTH>HIS QTH!</QTH>
+				</LocationData>
+				<ExchangeConfirmations>LOTW	QSL</ExchangeConfirmations>
+				<Groups>
+					<Group>
+						<GroupName>HIGH SPEED CW CLUB</GroupName>
+						<Code>1</Code>
+						<SubCode/>
+					</Group>
+				</Groups>
+			</CounterpartInfo>
+			<WorkingConditions>
+				<AIndex>2</AIndex>
+				<KIndex>3</KIndex>
+				<AntAz>270</AntAz>
+				<AntEl>0</AntEl>
+				<MaxBursts>0</MaxBursts>
+				<NrBursts>0</NrBursts>
+				<NrPings>0</NrPings>
+				<SolarFluxIndex>10</SolarFluxIndex>
+				<PropagationMode>MS</PropagationMode>
+				<MSShowers/>
+				<StationAntenna>Dipole</StationAntenna>
+				<StationRig>MyRig</StationRig>
+				<MyPower>100</MyPower>
+				<CounterpartPower>100</CounterpartPower>
+				<Distance>468.5</Distance>
+				<AntPath>S</AntPath>
+				<ForceInit>false</ForceInit>
+				<SatelliteMode/>
+				<SatelliteName/>
+			</WorkingConditions>
+			<Confirmations>
+				<Confirmation>
+					<ConfirmationType>QSL</ConfirmationType>
+					<Sent>
+						<Date>2002-05-30Z</Date>
+						<Status>Y</Status>
+						<Path/>
+						<Note/>
+					</Sent>
+					<Received>
+						<Date>2002-05-30Z</Date>
+						<Status>Y</Status>
+						<Path/>
+						<Note/>
+					</Received>
+				</Confirmation>
+				<Confirmation>
+					<ConfirmationType>LOTW</ConfirmationType>
+					<Sent>
+						<Date>2002-05-30Z</Date>
+						<Status>Y</Status>
+						<Path/>
+						<Note/>
+					</Sent>
+					<Received>
+						<Date>2002-05-30Z</Date>
+						<Status>Y</Status>
+						<Path/>
+						<Note/>
+					</Received>
+				</Confirmation>
+				<Confirmation>
+					<ConfirmationType>CLUBLOG</ConfirmationType>
+					<Sent>
+						<Date>2002-05-30Z</Date>
+						<Status>Y</Status>
+						<Path/>
+						<Note/>
+					</Sent>
+					<Received>
+						<Date>2002-05-30Z</Date>
+						<Status>N</Status>
+						<Path/>
+						<Note/>
+					</Received>
+				</Confirmation>				
+			</Confirmations>
+			<CounterpartReferences>
+				<Reference>
+					<AwardCode>SOTA</AwardCode>
+					<ReferenceCode>I/LI-100</ReferenceCode>
+					<Description>Mountain over Genova</Description>
+					<Group>Liguria</Group>
+					<SubGroup>Western Alps</SubGroup>
+					<GridSquare/>
+					<Alias/>
+					<Score>0</Score>
+					<BonusScore>0</BonusScore>
+					<ReferenceConfirmations>
+						<ReferenceConfirmation>
+							<ConfirmedBy>QSL</ConfirmedBy>
+							<EligibleEndorsements>SOTA_20M SOTA_SSB</EligibleEndorsements>
+							<SubmittedEndorsements>SOTA_ITA</SubmittedEndorsements>
+							<GrantedEndorsements/>
+						</ReferenceConfirmation>
+						<ReferenceConfirmation>
+							<ConfirmedBy>LOTW</ConfirmedBy>
+							<EligibleEndorsements/>
+							<SubmittedEndorsements/>
+							<GrantedEndorsements>SOTA_LOTW_CHALLENGE</GrantedEndorsements>
+						</ReferenceConfirmation>
+					</ReferenceConfirmations>
+				</Reference>
+			</CounterpartReferences>
+			<MyReferences>
+				<Reference>
+					<AwardCode>POTA</AwardCode>
+					<ReferenceCode>I/P-246</ReferenceCode>
+					<Description>Parco del Fiume</Description>
+					<Group>Veneto</Group>
+					<SubGroup/>
+					<GridSquare>JN65EO</GridSquare>
+					<Alias>WWFF IFF-246</Alias>
+					<Score>3</Score>
+					<BonusScore>0</BonusScore>
+				</Reference>
+			</MyReferences>
+		</QSO>
+	</QSOList>
+</HamRadioExchange>

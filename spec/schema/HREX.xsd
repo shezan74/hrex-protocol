@@ -1,0 +1,1145 @@
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="HamRadioExchange">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="CreationDate" type="xs:dateTime" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="LoggingApplication" type="xs:string" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="LoggingApplicationVersion" type="xs:string" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="ProtocolVersion" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="Notes" type="xs:string" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="QSOList">
+					<xs:annotation>
+						<xs:documentation xml:lang="en">This is the main log, containing QSO data</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element maxOccurs="unbounded" name="QSO">
+								<xs:annotation>
+									<xs:documentation xml:lang="en">Represents a single QSO stored in the log</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Callsign" type="xs:string" minOccurs="1" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Callsign of the contacted station</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="StationCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Callsign of the logging stations</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Band" type="xs:string" minOccurs="1" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO band</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RxBand" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Logging station receiving band during split operations</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Mode" minOccurs="1" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO Mode data structure</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ModeID" type="xs:string" minOccurs="1" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">MODE ID as defined in HRE format protocol</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ADIFMode" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Equivalent ADIF mode</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ADIFSubMode" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Equivalent ADIF submode</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="EmissionType" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Emission Type</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:enumeration value="DIGITAL"/>
+																<xs:enumeration value="PHONE"/>
+																<xs:enumeration value="CW"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="DateTime" type="xs:dateTime" minOccurs="1" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO date and time in UTC format</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="EndDateTime" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO end date and time in UTC format</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RstSent" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">RST exchanged (sent)</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RstReceived" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">RST exchanged (received)</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Frequency" type="xs:decimal" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO frequency in KHz</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RxFrequency" type="xs:decimal" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">During split operations, QSO frequency in KHz</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Notes" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Notes on QSO</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Comments" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Comments on counterpart station and confirmation mode</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="QslMessage" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Text message for the QSL exchange</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Contest" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">If present, the QSO is related to a contest</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ContestId" type="xs:string" minOccurs="1" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contest ID code</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Sent" type="xs:string" minOccurs="1" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Exchanged value (sent)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Received" type="xs:string" minOccurs="1" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Exchanged value (received)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="MyStationInfo" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Information about logging station</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OperatorCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Operator that made the QSO on behalf of station callsign, if different</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="OwnerOperatorCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Owner of the station callsign, if different</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Name" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station callsign owner name</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Email" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station callsign owner e-mail</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="WebSite" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station callsign reference website</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Country" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station callsign country information</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="CountryName" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station callsign country name as per DXCC definitions</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="DXCC" type="xs:decimal" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station callsign DXCC code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Continent" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station callsign continent</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:string">
+																			<xs:length value="2"/>
+																			<xs:enumeration value="NA"/>
+																			<xs:enumeration value="SA"/>
+																			<xs:enumeration value="EU"/>
+																			<xs:enumeration value="AF"/>
+																			<xs:enumeration value="OC"/>
+																			<xs:enumeration value="AS"/>
+																			<xs:enumeration value="AN"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+																<xs:element name="ItuZone" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station callsign ITU zone</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="CqZone" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station callsign CQ zone</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Prefix" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station callsign prefix</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="LocationData" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station callsign location data</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="County" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">County</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="State" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">State</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Address" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Address</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="City" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">City</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PostCode" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Post code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Latitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Latitude in decimal format (negative number south of equator and positive north of equator)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Longitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Longitude in decimal format (negative values west of Prime Meridian and positive values east of Prime Meridian)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Altitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station altitude above sea level in meters</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="GridSquare" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Maidenhead gridsquare (4 to 12 digits)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="QTH" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Station QTH</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="ExchangeConfirmations" minOccurs="0" maxOccurs="1">
+														<xs:simpleType>
+															<xs:list itemType="xs:string"/>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="Groups" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">List of groups and associations of the station</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element maxOccurs="unbounded" name="Group">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">A single association group for the station</xs:documentation>
+																	</xs:annotation>
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="GroupName" type="xs:string" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Group name (eg. SKCC)</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Code" type="xs:string" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">The group code identifier of the member</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="SubCode" type="xs:string" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">The group sub code identifier of the member</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="CounterpartInfo" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Information about the contacted station</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OperatorCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Operator that made the QSO on behalf of contacted callsign, if different</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="OwnerOperatorCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Owner of the contacted callsign, if different</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Name" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign owner name</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Email" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign owner e-mail</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="WebSite" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign reference website</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Country" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign country information</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="CountryName" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign country name as per DXCC definitions</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="DXCC" type="xs:decimal" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign DXCC code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Continent" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign continent</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:string">
+																			<xs:length value="2"/>
+																			<xs:enumeration value="NA"/>
+																			<xs:enumeration value="SA"/>
+																			<xs:enumeration value="EU"/>
+																			<xs:enumeration value="AF"/>
+																			<xs:enumeration value="OC"/>
+																			<xs:enumeration value="AS"/>
+																			<xs:enumeration value="AN"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+																<xs:element name="ItuZone" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign ITU zone</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="CqZone" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign CQ zone</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Prefix" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign prefix</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="LocationData" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign location data</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="County" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">County</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="State" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">State</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Address" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Address</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="City" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">City</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PostCode" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Post code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Latitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Latitude in decimal format (negative number south of equator and positive north of equator)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Longitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Longitude in decimal format (negative values west of Prime Meridian and positive values east of Prime Meridian)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Altitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted station altitude above sea level in meters</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="GridSquare" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Maidenhead gridsquare (4 to 12 digits)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="QTH" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted station QTH</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="ExchangeConfirmations" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">List of exchanged confirmation types</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:list itemType="xs:string"/>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="Groups" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">List of groups and associations of the contacted station</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element maxOccurs="unbounded" name="Group">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">A single association group for the contacted station</xs:documentation>
+																	</xs:annotation>
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="GroupName" type="xs:string" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Group name (eg. SKCC)</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Code" type="xs:string" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">The group code identifier of the member</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="SubCode" type="xs:string" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">The group sub code identifier of the member</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="WorkingConditions" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO working conditions and statistics</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="AIndex" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Solar A-index</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="KIndex" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Solar K-index</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="AntAz" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Antenna Azimuth in degrees</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="AntEl" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Antenna elevation in degrees</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MaxBursts" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Maximum length of meteor scatter bursts (sec)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NrBursts" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Number of meteor scatter bursts heard during QSO</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NrPings" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Number of meteor scatter pings heard during QSO</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SolarFluxIndex" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">The solar flux index reported during QSO</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PropagationMode" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Propagation mode enumeration</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:enumeration value="AS"/>
+																<xs:enumeration value="AUE"/>
+																<xs:enumeration value="AUR"/>
+																<xs:enumeration value="BS"/>
+																<xs:enumeration value="ECH"/>
+																<xs:enumeration value="EME"/>
+																<xs:enumeration value="ES"/>
+																<xs:enumeration value="F2"/>
+																<xs:enumeration value="FAI"/>
+																<xs:enumeration value="ION"/>
+																<xs:enumeration value="INTERNET"/>
+																<xs:enumeration value="IRL"/>
+																<xs:enumeration value="MS"/>
+																<xs:enumeration value="RPT"/>
+																<xs:enumeration value="RS"/>
+																<xs:enumeration value="SAT"/>
+																<xs:enumeration value="TEP"/>
+																<xs:enumeration value="TR"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="MSShowers" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Name of the meteor scatter shower</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="StationAntenna" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station antenna</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="StationRig" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station radio</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MyPower" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Station power in WATT</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CounterpartPower" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Counterpart power in WATT</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Distance" type="xs:decimal" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Distance in Km</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="AntPath" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Antenna Path</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:enumeration value="G"/>
+																<xs:enumeration value="O"/>
+																<xs:enumeration value="S"/>
+																<xs:enumeration value="L"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="ForceInit" type="xs:boolean" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">EME initial</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SatelliteMode" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Satellite mode</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SatelliteName" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Satellite name</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Confirmations" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO confirmations received and sent</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element maxOccurs="unbounded" name="Confirmation">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">A single confirmation type</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="ConfirmationType" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Confirmation type code</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:string">
+																			<xs:enumeration value="QSL"/>
+																			<xs:enumeration value="LOTW"/>
+																			<xs:enumeration value="EQSL"/>
+																			<xs:enumeration value="QRZCOM"/>
+																			<xs:enumeration value="HAMQTH"/>
+																			<xs:enumeration value="HAM365"/>
+																			<xs:enumeration value="HRDLOG"/>
+																			<xs:enumeration value="CLUBLOG"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+																<xs:element name="Sent" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Confirmation sent information</xs:documentation>
+																	</xs:annotation>
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="Date" type="xs:date" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Send date time</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Status" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Sent status</xs:documentation>
+																				</xs:annotation>
+																				<xs:simpleType>
+																					<xs:restriction base="xs:string">
+																						<xs:length value="1"/>
+																						<xs:enumeration value="Y"/>
+																						<xs:enumeration value="N"/>
+																						<xs:enumeration value="R"/>
+																						<xs:enumeration value="Q"/>
+																						<xs:enumeration value="I"/>
+																					</xs:restriction>
+																				</xs:simpleType>
+																			</xs:element>
+																			<xs:element name="Path" type="xs:string" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Sent path</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Note" type="xs:string" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Notes on sent confirmation</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="Received" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Confirmation received status</xs:documentation>
+																	</xs:annotation>
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="Date" type="xs:date" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Received date time</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Status" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Received status</xs:documentation>
+																				</xs:annotation>
+																				<xs:simpleType>
+																					<xs:restriction base="xs:string">
+																						<xs:length value="1"/>
+																						<xs:enumeration value="Y"/>
+																						<xs:enumeration value="N"/>
+																						<xs:enumeration value="R"/>
+																						<xs:enumeration value="I"/>
+																					</xs:restriction>
+																				</xs:simpleType>
+																			</xs:element>
+																			<xs:element name="Path" type="xs:string" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Received path</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Note" type="xs:string" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Notes on received confirmation</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="CounterpartReferences" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">QSO references for the saved QSO</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Reference" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">A single QSO reference</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AwardCode" type="xs:string" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Award code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="ReferenceCode" type="xs:string" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Description" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference description</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Group" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference group</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="SubGroup" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference sub group</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="GridSquare" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference gridsquare</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Alias" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference alias</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Score" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference score</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="BonusScore" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference bonus score</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="ReferenceConfirmations" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference confirmations related to award status</xs:documentation>
+																	</xs:annotation>
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="ReferenceConfirmation" maxOccurs="unbounded">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">A single reference confirmation valid for the reference related award</xs:documentation>
+																				</xs:annotation>
+																				<xs:complexType>
+																					<xs:sequence>
+																						<xs:element name="ConfirmedBy" minOccurs="1" maxOccurs="1">
+																							<xs:annotation>
+																								<xs:documentation xml:lang="en">Confirmation type</xs:documentation>
+																							</xs:annotation>
+																							<xs:simpleType>
+																								<xs:restriction base="xs:string">
+																									<xs:enumeration value="QSL"/>
+																									<xs:enumeration value="LOTW"/>
+																									<xs:enumeration value="EQSL"/>
+																									<xs:enumeration value="QRZCOM"/>
+																									<xs:enumeration value="HAMQTH"/>
+																									<xs:enumeration value="HAM365"/>
+																									<xs:enumeration value="HRDLOG"/>
+																									<xs:enumeration value="CLUBLOG"/>
+																									<xs:enumeration value="AWARD_SPECIFIC"/>
+																								</xs:restriction>
+																							</xs:simpleType>
+																						</xs:element>
+																								<xs:element name="EligibleEndorsements" minOccurs="0" maxOccurs="1">
+																									<xs:annotation>
+																										<xs:documentation xml:lang="en">List of eligible endorsements for the specified award</xs:documentation>
+																									</xs:annotation>
+                                                                                                  <xs:simpleType>
+																									<xs:list itemType="xs:string"/>
+                                                                                                    </xs:simpleType>
+																								</xs:element>
+																								<xs:element name="SubmittedEndorsements" minOccurs="0" maxOccurs="1">
+																									<xs:annotation>
+																										<xs:documentation xml:lang="en">List of submitted endorsements for the specified award</xs:documentation>
+																									</xs:annotation>
+                                                                                                  <xs:simpleType>
+																									<xs:list itemType="xs:string"/>
+                                                                                                    </xs:simpleType>
+																								</xs:element>
+																								<xs:element name="GrantedEndorsements" minOccurs="0" maxOccurs="1">
+																									<xs:annotation>
+																										<xs:documentation xml:lang="en">List of granted endorsements for the specified award</xs:documentation>
+																									</xs:annotation>
+                                                                                                  <xs:simpleType>
+																									<xs:list itemType="xs:string"/>
+                                                                                                    </xs:simpleType>
+																								</xs:element>
+																							</xs:sequence>
+																				</xs:complexType>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="MyReferences" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Logging station references for the saved QSO</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Reference" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">A single QSO reference</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AwardCode" type="xs:string" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Award code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="ReferenceCode" type="xs:string" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Description" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference description</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Group" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference group</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="SubGroup" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference sub group</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="GridSquare" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference gridsquare</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Alias" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference alias</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Score" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference score</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="BonusScore" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Reference bonus score</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="SecondaryCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Callsign of the secondary contacted station (SWL)</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecondaryCounterpartInfo" minOccurs="0" maxOccurs="1">
+											<xs:annotation>
+												<xs:documentation xml:lang="en">Information about the secondary contacted station</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OperatorCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Operator that made the QSO on behalf of contacted callsign, if different</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="OwnerOperatorCallsign" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Owner of the contacted callsign, if different</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Name" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign owner name</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Email" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign owner e-mail</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="WebSite" type="xs:string" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign reference website</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Country" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign country information</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="CountryName" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign country name as per DXCC definitions</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="DXCC" type="xs:decimal" minOccurs="1" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign DXCC code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Continent" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign continent</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:string">
+																			<xs:length value="2"/>
+																			<xs:enumeration value="NA"/>
+																			<xs:enumeration value="SA"/>
+																			<xs:enumeration value="EU"/>
+																			<xs:enumeration value="AF"/>
+																			<xs:enumeration value="OC"/>
+																			<xs:enumeration value="AS"/>
+																			<xs:enumeration value="AN"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+																<xs:element name="ItuZone" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign ITU zone</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="CqZone" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign CQ zone</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Prefix" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted callsign prefix</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="LocationData" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">Contacted callsign location data</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="County" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">County</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="State" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">State</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Address" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Address</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="City" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">City</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PostCode" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Post code</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Latitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Latitude in decimal format (negative number south of equator and positive north of equator)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Longitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Longitude in decimal format (negative values west of Prime Meridian and positive values east of Prime Meridian)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Altitude" type="xs:decimal" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted station altitude above sea level in meters</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="GridSquare" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Maidenhead gridsquare (4 to 12 digits)</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="QTH" type="xs:string" minOccurs="0" maxOccurs="1">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">Contacted station QTH</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="ExchangeConfirmations" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">List of exchanged confirmation types</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:list itemType="xs:string"/>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="Groups" minOccurs="0" maxOccurs="1">
+														<xs:annotation>
+															<xs:documentation xml:lang="en">List of groups and associations of the contacted station</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element maxOccurs="unbounded" name="Group">
+																	<xs:annotation>
+																		<xs:documentation xml:lang="en">A single association group for the contacted station</xs:documentation>
+																	</xs:annotation>
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="GroupName" type="xs:string" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">Group name (eg. SKCC)</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="Code" type="xs:string" minOccurs="1" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">The group code identifier of the member</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																			<xs:element name="SubCode" type="xs:string" minOccurs="0" maxOccurs="1">
+																				<xs:annotation>
+																					<xs:documentation xml:lang="en">The group sub code identifier of the member</xs:documentation>
+																				</xs:annotation>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
